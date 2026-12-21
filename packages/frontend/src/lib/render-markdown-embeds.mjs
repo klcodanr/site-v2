@@ -1,3 +1,5 @@
+import { URL } from "node:url";
+
 const embedTag = "markdown-component-embed";
 const embedPath = /^\/embeds\/([A-Z][A-Za-z0-9_]*)\.astro$/;
 
