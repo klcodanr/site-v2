@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
+import MarkdownBody from '../components/MarkdownBody.astro';
 ---
 <Base {...{...Astro.props, ...Astro.props.frontmatter}}>
-  <slot />
+  <MarkdownBody><slot /></MarkdownBody>
 </Base>
