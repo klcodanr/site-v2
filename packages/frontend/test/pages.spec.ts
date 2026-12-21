@@ -5,6 +5,12 @@ import { XMLParser } from "fast-xml-parser";
 import AxeBuilder from "@axe-core/playwright";
 
 async function expectPageValid(page: Page, url: string) {
+  // Third-party YouTube player markup is outside our control and can produce
+  // Axe violations unrelated to the page. Keep the iframe itself for checks
+  // like its accessible title, but don't load the external player document.
+  await page.route(/https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\//, (route) =>
+    route.abort()
+  );
   await page.goto(url === "/" ? "" : url, { waitUntil: "domcontentloaded" });
 
   await expect(page).toHaveTitle(/.*\| DanKlco.com/);
