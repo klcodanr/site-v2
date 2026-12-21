@@ -5,6 +5,9 @@ export default $config({
     return {
       name: "danklco-com",
       home: "aws",
+      state: {
+        retention: 30,
+      },
       removal: input?.stage === "prod" ? "retain" : "remove",
       providers: {
         aws: {
