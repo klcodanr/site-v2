@@ -27,4 +27,6 @@ Why this approach? Well there are plenty of other options:
  - Dockhand Git Sync - Dockhand does suppport syncing git stacks on schedules or via webhooks. Webhooks are nice but require one additional webhook per deployed stack and require manual setup for each stack. Scheduled syncs are reasonable for regular updates but dont give you a good correlation of this commit -> this stack update. This was my initial approach until I was annoyed enough with having to update git and then log in to Dockhand to deploy.
 
 
+## Connecting GitHub Actions to the HomeLab
+
 
