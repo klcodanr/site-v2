@@ -20,5 +20,7 @@ The method uses GitHub Actions to push updates from a git repository to a Webhoo
 
 Why this approach? Well there are plenty of other options:
 
- - Native Git Compose - we could leverage git compose and have 
+ - Native Git Compose - we could leverage git compose and have the action update the kmages directly, but this would mean giving the action SSH access to the homelab and building a rwally tight coupling, not ideal. In addition, Dockhand besides providing a nice managment UI provides a nifty secrets integration which allows me to keep all of the secrets in inteliscale making them easy to manage and keep up to date.
+
+ - Argo / Kimodo - 
 
