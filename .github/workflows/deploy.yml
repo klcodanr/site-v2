@@ -43,7 +43,8 @@ jobs:
         run: |
           ./node_modules/.bin/sst deploy --stage prod
       - name: Run Pa11y CI
-        run:  
+        run: |
+          pnpm dlx puppeteer browsers install chrome
           pnpm dlx pa11y-ci --sitemap https://danklco.com/sitemap-index.xml --config .pa11yci
       - name: Page Speed Insights
         uses: jakepartusch/psi-action@v1.3
