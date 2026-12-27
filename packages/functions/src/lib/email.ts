@@ -2,7 +2,7 @@ import { Resource } from "sst";
 import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
 import assert from "assert";
 
-export type EmailMessage = {
+type EmailMessage = {
   subject: string;
   text: string;
 };
@@ -20,10 +20,10 @@ export class EmailSender {
         Content: {
           Simple: {
             Subject: { Data: message.subject },
-            Body: { Text: { Data: message.text} },
+            Body: { Text: { Data: message.text } },
           },
         },
-      })
+      }),
     );
   }
 

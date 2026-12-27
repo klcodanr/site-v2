@@ -51,7 +51,7 @@ const STATUS_MAP: Record<number, string> = {
   505: "HTTP Version Not Supported",
 };
 
-export type Problem = {
+type Problem = {
   status: number;
   title?: string;
   detail?: unknown;
@@ -69,7 +69,7 @@ export class ProblemError extends Error {
 
 export function toProblemResponse(
   problem: Problem,
-  evt: APIGatewayProxyEventV2
+  evt: APIGatewayProxyEventV2,
 ): APIGatewayProxyStructuredResultV2 {
   return {
     statusCode: problem.status,

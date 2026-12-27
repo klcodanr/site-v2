@@ -14,7 +14,8 @@ To get setup:
 
  - switch to Node 20 manually or via `nvm use`
  - update your `~/.aws/credentials` to have an AWS Access Key in the scope `danklco`
- - run `npm ci`
+ - run `corepack enable` to activate the repository-pinned pnpm version
+ - run `pnpm install`
 
 ## 📁 Project Structure
 
@@ -28,8 +29,10 @@ All commands are run from the root of the project, from a terminal:
 
 | Command                               | Action                                           |
 | :------------------------------------ | :----------------------------------------------- |
-| `npm install`                         | Installs dependencies                            |
-| `npm run build`                       | Builds (not deploys) the code in all projects    |
-| `npm run dev`                         | Starts local SST dev server                      |
-| `npm run dev:site`                    | Starts the Astro site on port 4321               |
-| `npm run lint`                        | Lints the code in all projects                   |
+| `pnpm install`                        | Installs dependencies                            |
+| `pnpm build`                          | Builds (not deploys) the code in all projects    |
+| `pnpm dev`                            | Starts local SST dev server                      |
+| `pnpm dev:site`                       | Starts the Astro site on port 4321               |
+| `pnpm lint`                           | Lints JavaScript and TypeScript with Oxlint       |
+| `pnpm format` / `pnpm format:check`   | Formats files / checks formatting with Oxfmt     |
+| `pnpm knip`                           | Detects unused files, exports, and dependencies  |

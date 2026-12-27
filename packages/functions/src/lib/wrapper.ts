@@ -1,14 +1,13 @@
-import type {
-  APIGatewayProxyEventV2,
-  APIGatewayProxyStructuredResultV2,
-} from "aws-lambda";
+import type { APIGatewayProxyEventV2, APIGatewayProxyStructuredResultV2 } from "aws-lambda";
 import { ProblemError, toProblemResponse } from "./problem";
 
-export type HandlerFunction = () => Promise<APIGatewayProxyStructuredResultV2> | APIGatewayProxyStructuredResultV2;
+type HandlerFunction = () =>
+  | Promise<APIGatewayProxyStructuredResultV2>
+  | APIGatewayProxyStructuredResultV2;
 
 export async function wrapper(
   evt: APIGatewayProxyEventV2,
-  cb: HandlerFunction
+  cb: HandlerFunction,
 ): Promise<APIGatewayProxyStructuredResultV2> {
   try {
     return await cb();
@@ -22,7 +21,7 @@ export async function wrapper(
           status: 500,
           detail: err,
         },
-        evt
+        evt,
       );
     }
   }

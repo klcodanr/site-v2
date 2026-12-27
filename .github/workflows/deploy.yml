@@ -20,9 +20,13 @@ jobs:
     steps:
       - name: Git clone the repository
         uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.0
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          cache: pnpm
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
         with:
@@ -30,9 +34,9 @@ jobs:
           role-duration-seconds: 3600
           aws-region: us-east-2
       - name: Install Dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - name: Lint
-        run: npm run lint --ws
+        run: pnpm lint
       - name: Set Secret
         run: ./node_modules/.bin/sst secret set SMTP_CONFIG ${{ secrets.SMTP_CONFIG }}
       - name: Deploy app
@@ -40,7 +44,7 @@ jobs:
           ./node_modules/.bin/sst deploy --stage prod
       - name: Run Pa11y CI
         run:  
-          npx pa11y-ci --sitemap https://danklco.com/sitemap-index.xml --config .pa11yci
+          pnpm dlx pa11y-ci --sitemap https://danklco.com/sitemap-index.xml --config .pa11yci
       - name: Page Speed Insights
         uses: jakepartusch/psi-action@v1.3
         with:

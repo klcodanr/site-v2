@@ -16,6 +16,6 @@ All commands are run from the root of the project, from a terminal:
 
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run lint`            | Lints the code in the project                    |
+| `pnpm install`            | Installs workspace dependencies                  |
+| `pnpm --filter danklco-api lint` | Lints JavaScript and TypeScript with Oxlint |
 
