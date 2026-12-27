@@ -12,5 +12,13 @@ tags:
 ---
 I love having a homelab for hosting media, blocking ads and locally hosting services, but I dont love having to keep containers up to date.
 
-After some trial and error I've found a method that works pretty well to enable a git driven workflow without all of the complexity of Argo or Komodo.
+After some trial and error I've found a method that works pretty well to enable a git driven workflow without all of the complexity of Argo or Komodo. 
+
+The method uses GitHub Actions to push updates from a git repository to a Webhook in Dockhand via Cloudflare Mesh to update a terraform stack that synchronizes every other stack's state with the Git repository.
+
+## Alternatives
+
+Why this approach? Well there are plenty of other options:
+
+ - Native Git Compose - we could leverage git compose and have 
 
