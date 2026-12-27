@@ -17,9 +17,13 @@ jobs:
     steps:
       - name: Git clone the repository
         uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.0
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          cache: pnpm
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
         with:
@@ -27,17 +31,21 @@ jobs:
           role-duration-seconds: 3600
           aws-region: us-east-2
       - name: Install Dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - name: Lint
-        run: npm run lint
+        run: pnpm lint
+      - name: Check formatting
+        run: pnpm format:check
+      - name: Check for unused code and dependencies
+        run: pnpm knip
       - name: Build
-        run: npm run build
+        run: pnpm build
       - name: Install Playwright Browsers
         working-directory: ./packages/frontend
-        run: npx playwright install --with-deps
+        run: pnpm exec playwright install --with-deps
       - name: Run Playwright tests
         working-directory: ./packages/frontend
-        run: npm run test
+        run: pnpm test
       - name: Upload Playwright Report
         uses: actions/upload-artifact@v7
         if: always()
@@ -48,7 +56,7 @@ jobs:
       - name: Set Secret
         run: ./node_modules/.bin/sst secret set SMTP_CONFIG ${{ secrets.SMTP_CONFIG }}
       - name: Deploy app
-        run: npm run deploy
+        run: pnpm deploy
       - name: Add Deploy URL Comment
         id: deploy-url
         uses: actions/github-script@v9
@@ -75,7 +83,7 @@ jobs:
       #     curl --fail-with-body $API_ENDPOINT/health
       - name: Run Pa11y CI
         run:  
-          npx pa11y-ci --sitemap ${{steps.deploy-url.outputs.result}}/sitemap-index.xml --sitemap-find https://danklco.com  --sitemap-replace ${{steps.deploy-url.outputs.result}} --config .pa11yci
+          pnpm dlx pa11y-ci --sitemap ${{steps.deploy-url.outputs.result}}/sitemap-index.xml --sitemap-find https://danklco.com  --sitemap-replace ${{steps.deploy-url.outputs.result}} --config .pa11yci
       - name: Page Speed Insights
         uses: jakepartusch/psi-action@v1.3
         with:

@@ -12,14 +12,14 @@ export default $config({
       providers: {
         aws: {
           region: "us-east-2",
-        }
-      }
+        },
+      },
     };
   },
 
   async run() {
-    const {api} = await import("./infra/api");
-    const {site} = await import("./infra/frontend");
+    const { api } = await import("./infra/api");
+    const { site } = await import("./infra/frontend");
     return {
       site: site.url,
       api: api.url,

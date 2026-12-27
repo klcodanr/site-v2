@@ -1,23 +1,22 @@
 {
   "name": "danklco-frontend",
-  "type": "module",
   "version": "0.0.1",
+  "type": "module",
   "scripts": {
     "astro": "astro",
-    "build": "npm run build:astro",
+    "build": "pnpm run build:astro",
     "build:astro": "astro check && astro build",
-    "lint": "eslint .",
+    "lint": "oxlint .",
     "dev": "astro dev",
     "preview": "astro preview",
-    "start": "npm run dev",
-    "test": "npx playwright test"
+    "start": "pnpm run dev",
+    "test": "playwright test"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",
     "@astrojs/mdx": "^4.3.13",
     "@astrojs/rss": "^4.0.15",
     "@astrojs/sitemap": "^3.7.0",
-    "@playform/compress": "^0.2.1",
     "astro": "^5.17.1",
     "astro-compress": "^2.4.3",
     "astro-icon": "^1.2.0",
@@ -29,12 +28,6 @@
     "@axe-core/playwright": "^4.14.1",
     "@iconify-json/mdi": "^1.2.0",
     "@playwright/test": "^1.66.1",
-    "@typescript-eslint/eslint-plugin": "^8.77.0",
-    "@typescript-eslint/parser": "^8.45.0",
-    "astro-capo": "^0.0.1",
-    "eslint": "^9.33.0",
-    "eslint-plugin-astro": "^1.3.1",
-    "eslint-plugin-jsx-a11y": "^6.10.0",
     "fast-xml-parser": "^5.12.1"
   }
 }

@@ -1,7 +1,4 @@
-import type {
-  APIGatewayProxyEventV2,
-  APIGatewayProxyStructuredResultV2,
-} from "aws-lambda";
+import type { APIGatewayProxyEventV2, APIGatewayProxyStructuredResultV2 } from "aws-lambda";
 import { z } from "zod";
 import { ProblemError } from "./lib/problem";
 import { wrapper } from "./lib/wrapper";
@@ -18,7 +15,7 @@ const ContactRequest = z.object({
 type ContactRequestType = z.infer<typeof ContactRequest>;
 
 export const handler = async (
-  evt: APIGatewayProxyEventV2
+  evt: APIGatewayProxyEventV2,
 ): Promise<APIGatewayProxyStructuredResultV2> => {
   return wrapper(evt, async () => {
     if (!evt.body) {
@@ -48,10 +45,7 @@ export const handler = async (
 
     const emailPayload = { ...request, ...userInfo };
     if (emailPayload.contact_by_fax_only) {
-      console.log(
-        "Request caught in honeypot, not sending email",
-        emailPayload
-      );
+      console.log("Request caught in honeypot, not sending email", emailPayload);
       return {
         statusCode: 200,
         body: JSON.stringify({ message: "Email sent", pooh: "bear" }),
@@ -60,7 +54,6 @@ export const handler = async (
     console.log("About to send email", emailPayload);
 
     try {
-      
       const sender = new EmailSender();
 
       await sender.send({

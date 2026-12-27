@@ -1,23 +1,21 @@
 {
-    "name": "danklco-api",
-    "version": "0.0.0",
-    "type": "module",
-    "scripts": {
-        "build": "tsc",
-        "test": "sst bind vitest",
-        "lint": "eslint .",
-        "typecheck": "tsc -noEmit"
-    },
-    "devDependencies": {
-        "@types/aws-lambda": "^8.10.166",
-        "@types/node": "^24.2.1",
-        "sst": "^3.17.38",
-        "@typescript-eslint/eslint-plugin": "^8.77.0",
-        "@typescript-eslint/parser": "^8.45.0",
-        "eslint": "^9.33.0"
-    },
-    "dependencies": {
-        "@aws-sdk/client-sesv2": "^3.1195.0",
-        "zod": "^4.3.6"
-    }
+  "name": "danklco-api",
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "sst bind vitest",
+    "lint": "oxlint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sesv2": "^3.1195.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.166",
+    "@types/node": "^24.2.1",
+    "sst": "^3.17.38",
+    "vitest": "^4.0.0"
+  }
 }

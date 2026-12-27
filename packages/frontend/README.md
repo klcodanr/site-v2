@@ -29,13 +29,12 @@ All commands are run from the root of the project, from a terminal:
 
 | Command                   | Action                                           |
 | :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-| `npm run lint`            | Lints the code in the project                    |
+| `pnpm install`            | Installs workspace dependencies                  |
+| `pnpm dev`                | Starts local dev server at `localhost:4321`      |
+| `pnpm build`              | Builds your production site to `./dist/`         |
+| `pnpm preview`            | Previews your build locally, before deploying    |
+| `pnpm astro ...`           | Runs CLI commands like `astro add`, `astro check`|
+| `pnpm lint`               | Lints JavaScript and TypeScript with Oxlint       |
 
 ## 👀 Want to learn more?
 

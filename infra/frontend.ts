@@ -1,15 +1,15 @@
 /// <reference path="../.sst/platform/config.d.ts" />;
 
-import {api} from './api';
+import { api } from "./api";
 
 export const site = new sst.aws.StaticSite("Site", {
   dev: {
-    command: "npm run dev",
+    command: "pnpm run dev",
     url: "http://localhost:4321",
   },
   path: "packages/frontend/",
   build: {
-    command: "npm run build",
+    command: "pnpm run build",
     output: "dist",
   },
   assets: {
@@ -20,8 +20,18 @@ export const site = new sst.aws.StaticSite("Site", {
         cacheControl: "max-age=0,no-cache,no-store,must-revalidate",
       },
       {
-        files: ["**/*.css", "**/*.js", "**/*.png", "**/*.jpg", "**/*.svg", "**/*.gif", "**/*.webp", "**/*.woff", "**/*.mp4" ],
-        cacheControl: "max-age=31536000,public,immutable"
+        files: [
+          "**/*.css",
+          "**/*.js",
+          "**/*.png",
+          "**/*.jpg",
+          "**/*.svg",
+          "**/*.gif",
+          "**/*.webp",
+          "**/*.woff",
+          "**/*.mp4",
+        ],
+        cacheControl: "max-age=31536000,public,immutable",
       },
     ],
   },

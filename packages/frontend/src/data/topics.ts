@@ -1,7 +1,8 @@
 export const TOPICS = {
   "content-management": {
     title: "Content Management",
-    description: "My practical guidance on Adobe Experience Manager, Apache Sling, OSGi, AEM as a Cloud Service, and content management architecture.",
+    description:
+      "My practical guidance on Adobe Experience Manager, Apache Sling, OSGi, AEM as a Cloud Service, and content management architecture.",
     tags: [
       "Adobe Experience Manager",
       "Adobe CQ",
@@ -51,7 +52,8 @@ export const TOPICS = {
   },
   "digital-marketing": {
     title: "Digital Marketing Architecture",
-    description: "My articles on digital marketing architecture, personalization, analytics, content strategy, and Adobe Experience Cloud implementation.",
+    description:
+      "My articles on digital marketing architecture, personalization, analytics, content strategy, and Adobe Experience Cloud implementation.",
     tags: [
       "Digital Marketing",
       "Digital Marketing Strategy",
@@ -75,7 +77,8 @@ export const TOPICS = {
   },
   "software-architecture": {
     title: "Software Architecture",
-    description: "My writing on software architecture, API design, distributed systems, integrations, and the technical decisions behind resilient applications.",
+    description:
+      "My writing on software architecture, API design, distributed systems, integrations, and the technical decisions behind resilient applications.",
     tags: [
       "Architecture",
       "API Design",
@@ -113,7 +116,8 @@ export const TOPICS = {
   },
   consulting: {
     title: "Technology Consulting and Leadership",
-    description: "My first-hand guidance on technology consulting, solution architecture, technical leadership, delivery, and professional growth.",
+    description:
+      "My first-hand guidance on technology consulting, solution architecture, technical leadership, delivery, and professional growth.",
     tags: [
       "Consulting",
       "Career",

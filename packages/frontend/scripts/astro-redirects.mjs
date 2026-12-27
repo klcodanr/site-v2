@@ -3,14 +3,14 @@ import { dirname, join, relative, sep } from "path";
 import { fileURLToPath } from "url";
 import yaml from "js-yaml";
 
-export const roots = ["src/content", "src/pages"];
+const roots = ["src/content", "src/pages"];
 
 /**
  * Get a list of content files (markdown and MDX) recursively from a directory.
  * @param {string} directory
  * @returns {Promise<string[]>}
  */
-export async function getContentFiles(directory) {
+async function getContentFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = [];
 
@@ -32,7 +32,7 @@ export async function getContentFiles(directory) {
  * @param {string} root
  * @returns {string}
  */
-export function canonicalPath(file, root) {
+function canonicalPath(file, root) {
   const value = relative(root, file)
     .replace(/\.(?:md|mdx)$/, "")
     .split(sep)
@@ -51,7 +51,7 @@ export function canonicalPath(file, root) {
  * @param {string} source
  * @returns {{ data: Record<string, unknown>, body: string, delimiter: string }}
  */
-export function parseFrontmatter(source) {
+function parseFrontmatter(source) {
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
   if (!match) return { data: {}, body: source };
 
@@ -67,8 +67,10 @@ export function parseFrontmatter(source) {
  * @param {Record<string, unknown>} data
  * @returns {string[]}
  */
-export function redirectList(data) {
-  return Array.isArray(data.redirects) ? data.redirects.filter((value) => typeof value === "string") : [];
+function redirectList(data) {
+  return Array.isArray(data.redirects)
+    ? data.redirects.filter((value) => typeof value === "string")
+    : [];
 }
 
 /**
@@ -77,7 +79,7 @@ export function redirectList(data) {
  * @param {string} source
  * @param {string} target
  */
-export function addRedirect(manifest, source, target) {
+function addRedirect(manifest, source, target) {
   if (manifest.has(source) && manifest.get(source) !== target) {
     throw new Error(`Conflicting redirects for ${source}: ${manifest.get(source)} and ${target}`);
   }
@@ -104,7 +106,7 @@ async function outputPath(outDir, source) {
  * Gets the map of redirects from the content files.
  * @returns {Promise<Map<string, string>>}
  */
-export async function getRedirects() {
+async function getRedirects() {
   const manifest = new Map();
 
   for (const root of roots) {
@@ -128,7 +130,6 @@ export async function getRedirects() {
 function template(source, target) {
   return `<!doctype html><title>Redirecting to: ${target}</title><meta content="0;url=${target}" http-equiv=refresh><meta content=noindex name=robots><link href="${target}" rel=canonical><body><a href="${target}">Redirecting from <code>${source}</code> to <code>${target}</code></a></body>`;
 }
-
 
 export default function astroRedirects() {
   return {

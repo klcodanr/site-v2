@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import type { Page } from "playwright";
+import type { Page } from "@playwright/test";
 import { readFileSync } from "fs";
 import { XMLParser } from "fast-xml-parser";
 import AxeBuilder from "@axe-core/playwright";
@@ -8,9 +8,7 @@ async function expectPageValid(page: Page, url: string) {
   // Third-party YouTube player markup is outside our control and can produce
   // Axe violations unrelated to the page. Keep the iframe itself for checks
   // like its accessible title, but don't load the external player document.
-  await page.route(/https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\//, (route) =>
-    route.abort()
-  );
+  await page.route(/https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\//, (route) => route.abort());
   await page.goto(url === "/" ? "" : url, { waitUntil: "domcontentloaded" });
 
   await expect(page).toHaveTitle(/.*\| DanKlco.com/);
@@ -28,7 +26,7 @@ async function expectPageValid(page: Page, url: string) {
     ["Posts", "Work", "CV", "Projects", "Contact"].map(async (name) => {
       const navLink = topNav.getByRole("link", { name });
       await expect(navLink).toBeVisible();
-    })
+    }),
   );
 
   const main = page.getByRole("main");
@@ -49,7 +47,7 @@ const parser = new XMLParser();
 const sitemap = parser.parse(sitemapXml);
 
 const urls: string[] = sitemap.urlset.url.map((url: { loc: string }) =>
-  url.loc.replace("https://danklco.com", "")
+  url.loc.replace("https://danklco.com", ""),
 );
 
 const isPost = (url: string) => /\/posts\/\d{4}.*/.test(url);
@@ -58,11 +56,7 @@ const isTag = (url: string) => url.startsWith("/tags/");
 
 const pages = urls
   .filter(
-    (url) =>
-      !isPost(url) &&
-      !isTag(url) &&
-      !isProject(url) &&
-      !/\/posts\/page\/\d+/.test(url)
+    (url) => !isPost(url) && !isTag(url) && !isProject(url) && !/\/posts\/page\/\d+/.test(url),
   )
   .reverse();
 const firstPost = urls.find((url) => isPost(url)) as string;

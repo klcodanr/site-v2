@@ -1,23 +1,28 @@
 {
   "name": "danklco-monorepo",
   "version": "0.0.0",
-  "workspaces": [
-    "packages/*"
-  ],
+  "private": true,
   "scripts": {
-    "build": "npm run build --ws",
+    "build": "pnpm --recursive --if-present build",
     "deploy": "sst deploy --print-logs",
     "dev": "sst dev",
-    "dev:site": "cd packages/frontend && npm run dev",
-    "test": "cd packages/frontend && npm run test",
-    "lint": "npm run lint --ws"
+    "dev:site": "pnpm --filter danklco-frontend dev",
+    "test": "pnpm --filter danklco-frontend test",
+    "lint": "pnpm --recursive --if-present lint",
+    "format": "oxfmt --write package.json pnpm-workspace.yaml .oxlintrc.json knip.json sst.config.ts 'infra/**/*.ts' 'packages/**/*.ts' 'packages/**/*.js' 'packages/**/*.mjs' 'packages/**/*.json'",
+    "format:check": "oxfmt --check package.json pnpm-workspace.yaml .oxlintrc.json knip.json sst.config.ts 'infra/**/*.ts' 'packages/**/*.ts' 'packages/**/*.js' 'packages/**/*.mjs' 'packages/**/*.json'",
+    "knip": "knip"
+  },
+  "dependencies": {
+    "sst": "^3.17.38"
   },
   "devDependencies": {
     "@tsconfig/node20": "^20.1.11",
     "dotenv": "^17.2.1",
+    "knip": "^6.56.2",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.32.0",
     "typescript": "5.9.3"
   },
-  "dependencies": {
-    "sst": "^3.17.38"
-  }
+  "packageManager": "pnpm@10.30.0"
 }
