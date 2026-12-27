@@ -17,6 +17,8 @@
     "sst": "^3.17.38"
   },
   "devDependencies": {
+    "@tsconfig/node20": "^20.1.11",
+    "dotenv": "^17.2.1",
     "knip": "^6.56.2",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.32.0",

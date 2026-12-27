@@ -3,6 +3,7 @@ import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import VideoHero from "../components/VideoHero.astro";
+import MarkdownBody from "../components/MarkdownBody.astro";
 ---
 
 <html lang="en">
@@ -16,7 +17,7 @@ import VideoHero from "../components/VideoHero.astro";
       <VideoHero />
     </aside>
     <main id="main-content">
-      <slot />
+      <MarkdownBody><slot /></MarkdownBody>
     </main>
     <Footer />
   </body>

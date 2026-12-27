@@ -4,6 +4,7 @@ import pagefind from "astro-pagefind";
 import sitemap from "@astrojs/sitemap";
 import icon from "astro-icon";
 import astroRedirects from "./scripts/astro-redirects.mjs";
+import renderMarkdownEmbeds from "./src/lib/render-markdown-embeds.mjs";
 
 export default defineConfig({
   site: "https://danklco.com",
@@ -19,6 +20,7 @@ export default defineConfig({
   ],
   output: "static",
   markdown: {
+    rehypePlugins: [renderMarkdownEmbeds],
     shikiConfig: {
       theme: "github-dark-high-contrast",
       transformers: [

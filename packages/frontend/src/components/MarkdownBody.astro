@@ -1,0 +1,78 @@
+---
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+
+const markdownComponents = import.meta.glob<AstroComponentFactory>(
+  [
+    "./Button.astro",
+    "./Contact.astro",
+    "./Embed.astro",
+    "./ListJobs.astro",
+    "./ListPosts.astro",
+    "./ListProjects.astro",
+    "./Search.astro",
+    "./WorkFilter.astro",
+  ],
+  { import: "default" },
+);
+
+const allowedComponents = new Set([
+  "Button",
+  "Contact",
+  "Embed",
+  "ListJobs",
+  "ListPosts",
+  "ListProjects",
+  "Search",
+  "WorkFilter",
+]);
+
+function parseValue(value: string) {
+  if (value === "true") return true;
+  if (value === "false") return false;
+  if (value.trim() !== "" && Number.isFinite(Number(value))) return Number(value);
+  return value;
+}
+
+function parseParams(query: string) {
+  const params = new URLSearchParams(decodeURIComponent(query));
+  const values: Record<string, string | boolean | number | string[]> = {};
+
+  for (const key of new Set(params.keys())) {
+    const entries = params.getAll(key).map(parseValue);
+    values[key] = entries.length === 1 ? entries[0] : entries.map(String);
+  }
+
+  return values;
+}
+
+function decode(value: string) {
+  return decodeURIComponent(value);
+}
+
+const html = await Astro.slots.render("default");
+const marker = new RegExp(
+  `<${"markdown-component-embed"} data-component="([A-Z][A-Za-z0-9_]*)" data-query="([^"]*)" data-label="([^"]*)"></${"markdown-component-embed"}>`,
+  "g",
+);
+const sections = [];
+let end = 0;
+
+for (const match of html.matchAll(marker)) {
+  const [placeholder, name, query, encodedLabel] = match;
+  if (!allowedComponents.has(name)) throw new Error(`Unknown Markdown embed: ${name}`);
+
+  const loadComponent = markdownComponents[`./${name}.astro`];
+  if (!loadComponent) throw new Error(`Unknown Markdown embed: ${name}`);
+
+  sections.push({
+    html: html.slice(end, match.index),
+    Component: await loadComponent(),
+    props: parseParams(query),
+    label: decode(encodedLabel),
+  });
+  end = match.index + placeholder.length;
+}
+---
+
+{sections.map(({ html, Component, props, label }) => <><Fragment set:html={html} /><Component {...props} label={label} /></>)}
+<Fragment set:html={html.slice(end)} />

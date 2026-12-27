@@ -1,16 +1,16 @@
 ---
-const { link, hasIcon, type } = Astro.props;
+const { link, hasIcon, type, label } = Astro.props;
 ---
 
 {!type && (
   <a href={link} class:list={[ { icon: hasIcon }]}>
-    <slot/>
+    {label || <slot/>}
   </a>
 )}
 
 {type && (
   <button class:list={[ { icon: hasIcon }]} type={type}>
-    <slot/>
+    {label || <slot/>}
   </button>
 )}
 <style>

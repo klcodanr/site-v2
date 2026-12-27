@@ -1,0 +1,213 @@
+media:
+  - name: images
+    label: Images
+    input: packages/frontend/public/images
+    output: /images
+    categories: [image]
+  - name: assets
+    label: Downloads
+    input: packages/frontend/public/assets
+    output: /assets
+    categories: [document, video, audio, compressed, code]
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: packages/frontend/src/content/posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: pubDate
+        label: Publication date
+        type: date
+      - name: image
+        label: Image
+        type: image
+        options:
+          media: images
+      - name: lastReviewed
+        label: Last reviewed
+        type: date
+      - name: productVersion
+        label: Product version
+        type: string
+      - name: published
+        label: Published
+        type: boolean
+        required: true
+      - name: hideInNav
+        label: Hide in navigation
+        type: boolean
+        required: true
+      - name: display
+        label: Display type
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        required: true
+      - name: redirects
+        label: Redirects
+        type: string
+        list: true
+      - name: body
+        label: Content
+        type: code
+        options:
+          format: md
+
+  - name: pages
+    label: Pages
+    type: collection
+    path: packages/frontend/src/pages
+    filename: '{primary}.md'
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: noindex
+        label: Exclude from search engines
+        type: boolean
+      - name: hideInNav
+        label: Hide in navigation
+        type: boolean
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: layout
+        label: Layout
+        type: string
+      - name: lastReviewed
+        label: Last reviewed
+        type: date
+      - name: redirects
+        label: Redirects
+        type: string
+        list: true
+      - name: body
+        label: Content
+        type: code
+        options:
+          format: md
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: packages/frontend/src/content/projects
+    filename: '{year}-{month}-{day}-{title}.mdx'
+    fields:
+      - name: clientName
+        label: Client
+        type: string
+        required: true
+      - name: endDate
+        label: End date
+        type: date
+        required: true
+      - name: projectName
+        label: Project name
+        type: string
+        required: true
+      - name: projectRole
+        label: Project role
+        type: string
+        required: true
+      - name: startDate
+        label: Start date
+        type: date
+        required: true
+      - name: image
+        label: Image
+        type: image
+        options:
+          media: images
+        required: true
+      - name: tasks
+        label: Tasks
+        type: string
+        list: true
+        required: true
+      - name: tools
+        label: Tools
+        type: string
+        list: true
+        required: true
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: hideInNav
+        label: Hide in navigation
+        type: boolean
+        required: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        required: true
+      - name: redirects
+        label: Redirects
+        type: string
+        list: true
+      - name: body
+        label: Content
+        type: code
+        options:
+          format: mdx
+
+  - name: jobs
+    label: Work history
+    type: collection
+    path: packages/frontend/src/content/jobs
+    filename: '{company}.mdx'
+    fields:
+      - name: company
+        label: Company
+        type: string
+        required: true
+      - name: end
+        label: End
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+        required: true
+      - name: role
+        label: Role
+        type: string
+        required: true
+      - name: start
+        label: Start
+        type: string
+        required: true
+      - name: tasks
+        label: Responsibilities
+        type: string
+        list: true
+        required: true
+      - name: redirects
+        label: Redirects
+        type: string
+        list: true
+      - name: body
+        label: Content
+        type: code
+        options:
+          format: mdx
