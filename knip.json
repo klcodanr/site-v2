@@ -2,8 +2,8 @@
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "workspaces": {
     ".": {
-      "entry": ["infra/**/*.ts"],
-      "project": ["*.{js,mjs,cjs,ts}", "infra/**/*.{js,mjs,cjs,ts}"]
+      "entry": ["infra/**/*.ts", "scripts/**/*.{js,mjs,cjs,ts}"],
+      "project": ["*.{js,mjs,cjs,ts}", "infra/**/*.{js,mjs,cjs,ts}", "scripts/**/*.{js,mjs,cjs,ts}"]
     },
     "packages/frontend": {
       "entry": ["src/pages/**/*.{astro,md,mdx}", "src/layouts/Home.astro", "test/**/*.ts"],
