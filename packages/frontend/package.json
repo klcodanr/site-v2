@@ -22,7 +22,7 @@
     "astro-icon": "^1.2.0",
     "astro-pagefind": "^1.8.3",
     "js-yaml": "^4.1.1",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
