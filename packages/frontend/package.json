@@ -28,6 +28,6 @@
     "@axe-core/playwright": "^4.14.1",
     "@iconify-json/mdi": "^1.2.0",
     "@playwright/test": "^1.66.1",
-    "fast-xml-parser": "^5.12.1"
+    "fast-xml-parser": "^5.12.2"
   }
 }
